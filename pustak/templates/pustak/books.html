@@ -1,0 +1,78 @@
+
+{% extends "pustak/base.html" %} 
+
+{% block start %}
+
+<div class="container mt-5">
+  <form
+    class="col-6 mx-auto card p-3 shadow-lg"
+    method="post"
+    enctype="multipart/form-data"
+  > 
+    {% csrf_token %}
+
+    <h2 class="text-center">Add Books</h2>
+    <hr />
+
+    <div class="mb-3">
+      <label class="form-label">Book Name</label>
+      <input name="book_name" required type="text" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Book Description</label>
+      <textarea
+        name="book_description"
+        required
+        class="form-control"
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Book Image</label>
+      <input name="book_image" type="file" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Add Now</button>
+  </form>
+
+  <br />
+
+  <table class="table table-primary table-striped table-bordered mt-4">
+    <thead>
+      <tr>
+        <th>Sn</th>
+        <th>Book Name</th>
+        <th>Book Description</th>
+        <th>Book Image</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ book.book_name }}</td>
+        <td>{{ book.book_description }}</td>
+        <td>
+          {% if book.book_image %}
+          <img src="{{ book.book_image.url }}" style="height: 120px" />
+          {% else %}
+          <span class="text-muted">No Image</span>
+          {% endif %}
+        </td>
+        <td>
+          <a href ="{% url 'update_book' book.id %}" class="btn btn-success btn-sm">Update</a>
+        </td>
+
+        <td>
+          <a href ="{% url 'delete_book' book.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
